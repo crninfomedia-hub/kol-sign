@@ -8,5 +8,8 @@
   "deploy": {
     "numReplicas": 1,
     "restart": true
+  },
+  "environment": {
+    "FRONTEND_URL": "https://kol-sign-client.vercel.app"
   }
 }

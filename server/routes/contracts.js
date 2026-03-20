@@ -118,8 +118,9 @@ router.post('/:id/send', async (req, res) => {
     // Update status to sent
     await dbAsync.run('UPDATE contracts SET status = ? WHERE id = ?', ['sent', req.params.id]);
 
-    // Use frontend port 5173 for signing URL
-    const signUrl = `http://localhost:5173/sign/${contract.access_token}`;
+    // Use environment variable for frontend URL, fallback to localhost
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    const signUrl = `${frontendUrl}/sign/${contract.access_token}`;
     
     res.json({ 
       success: true, 
